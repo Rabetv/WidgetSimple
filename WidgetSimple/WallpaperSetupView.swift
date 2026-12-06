@@ -13,10 +13,14 @@ struct WallpaperSetupView: View {
     let required: Bool
     /// Called by Continue once setup is complete; nil closes the screen instead.
     let onDone: (() -> Void)?
+    /// First run only: shows "Skip for now". Widgets then show their apps on the
+    /// system background until the screenshots are added in Settings › Wallpaper.
+    let onSkip: (() -> Void)?
 
-    init(required: Bool = false, onDone: (() -> Void)? = nil) {
+    init(required: Bool = false, onDone: (() -> Void)? = nil, onSkip: (() -> Void)? = nil) {
         self.required = required
         self.onDone = onDone
+        self.onSkip = onSkip
     }
 
     @EnvironmentObject private var model: AppModel
@@ -53,7 +57,7 @@ struct WallpaperSetupView: View {
             VStack(alignment: .leading, spacing: 22) {
                 header
                 Text(required
-                     ? "Before you add a widget, the app needs two screenshots of your wallpaper: one in Light Mode, one in Dark Mode. Your widgets show the piece of wallpaper behind them, so they blend into the Home Screen."
+                     ? "For widgets that blend into your Home Screen, add two screenshots of your wallpaper: one in Light Mode, one in Dark Mode. Each widget then shows the piece of wallpaper behind it."
                      : "Your widgets are see-through: each one shows the piece of wallpaper behind it. The app cuts those pieces from two screenshots of an empty Home Screen page, taken once.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
@@ -70,6 +74,18 @@ struct WallpaperSetupView: View {
                     }
                     .buttonStyle(.glassProminent)
                     .tint(.accentColor)
+                } else if let onSkip {
+                    VStack(spacing: 8) {
+                        Button("Skip for now", action: onSkip)
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .buttonStyle(.glass)
+                        Text("Your widgets show your apps on the standard widget background until you add the screenshots in Settings › Wallpaper.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 if !required {
                     if state.isComplete { lineUp }
@@ -387,6 +403,8 @@ struct WallpaperGate<Content: View>: View {
     @EnvironmentObject private var model: AppModel
     /// True while the setup screen is showing here, until Continue.
     @State private var settingUp = false
+    /// Skipped on first run: widgets use the system background, so nothing waits here.
+    @AppStorage(AppModel.wallpaperSkippedKey) private var skipped = false
     let content: Content
 
     init(@ViewBuilder content: () -> Content) {
@@ -395,7 +413,7 @@ struct WallpaperGate<Content: View>: View {
 
     var body: some View {
         #if APPSTORE
-        if model.isWallpaperReady && !settingUp {
+        if (model.isWallpaperReady || skipped) && !settingUp {
             content
         } else {
             WallpaperSetupView { settingUp = false }

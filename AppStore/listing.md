@@ -161,8 +161,9 @@ The app uses public API only.
 2. Wallpaper set-up. Each widget draws the piece of the wallpaper behind it, cut from
    screenshots the person picks in the system photo picker. After subscribing the app asks
    for two screenshots of an empty Home Screen page, one in Light Mode and one in Dark
-   Mode. Until both are picked, widgets show "Open WidgetSimple to add your wallpaper".
-   Any two Home Screen screenshots work for review; one must be taken in Dark Mode.
+   Mode. This step can be skipped ("Skip for now"); widgets then show their apps on the
+   standard widget background. Any two Home Screen screenshots work for review; one must
+   be taken in Dark Mode.
 
 3. Choosing apps. Apps are chosen in the widget's Edit Widget sheet (touch and hold the
    widget › Edit Widget › App 1…12). Each slot is an App Intents parameter of type

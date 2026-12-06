@@ -11,6 +11,7 @@ struct RootView: View {
     /// Continue moves on.
     @State private var settingUp = false
     @AppStorage("onboarded") private var onboarded = false
+    @AppStorage(AppModel.wallpaperSkippedKey) private var wallpaperSkipped = false
     @Environment(\.scenePhase) private var scenePhase
 
     #if targetEnvironment(simulator)
@@ -85,11 +86,13 @@ struct RootView: View {
                     .preferredColorScheme(.dark)
             case .licensed:
                 #if APPSTORE
-                if model.hasWallpaperShots && !settingUp {
+                if (model.hasWallpaperShots || wallpaperSkipped) && !settingUp {
                     MainTabs(license: license)
                         .preferredColorScheme(.dark)
                 } else {
-                    WallpaperSetupView(required: true) { settingUp = false }
+                    WallpaperSetupView(required: true,
+                                       onDone: { settingUp = false },
+                                       onSkip: { wallpaperSkipped = true; settingUp = false })
                         .onAppear { settingUp = true }
                         .preferredColorScheme(.dark)
                 }
