@@ -103,8 +103,10 @@ final class AppModel: ObservableObject {
     }
 
     /// True once both wallpaper screenshots (Light and Dark Mode) are in. Until then the
-    /// App Store build keeps the app on the setup screen and every widget shows a
-    /// setup prompt instead of its apps.
+    /// first run offers the setup (skippable) and widgets use the system background.
+    /// UserDefaults key: the first-run wallpaper step was skipped.
+    static let wallpaperSkippedKey = "wallpaperSkipped"
+
     var hasWallpaperShots: Bool {
         seeThrough.hasWallpaper && seeThrough.hasDarkWallpaper
     }

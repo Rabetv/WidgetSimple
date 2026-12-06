@@ -110,8 +110,6 @@ struct LauncherEntry: TimelineEntry {
     var darkBackground: UIImage? = nil
     /// The photo picked in the app, when the look's background is Photo.
     var photo: UIImage? = nil
-    /// The wallpaper screenshots are missing: show the setup prompt, not the apps.
-    var needsSetup = false
     /// False shows the words without opening anything (no accidental launches).
     var tappable = true
     /// Black over the wallpaper piece, 0…1, so light words stay readable.
@@ -222,12 +220,11 @@ struct LauncherProvider: AppIntentTimelineProvider {
         }
         #if APPSTORE
         // Public-API see-through: draw the piece of wallpaper cut for this widget's slot
-        // (Position and Side in Edit Widget). No piece yet means the system background.
+        // (Position and Side in Edit Widget). Without both screenshots (the set-up can be
+        // skipped) the apps show on the system background.
         if !context.isPreview, let family = SpotFamily(context.family) {
             let state = SharedStore.shared.loadSeeThrough()
-            if !state.hasWallpaper || !state.hasDarkWallpaper {
-                entry.needsSetup = true
-            } else {
+            if state.hasWallpaper && state.hasDarkWallpaper {
                 let slot = HomeSlot(family: family, row: configuration.row, side: configuration.side)
                 entry.background = SharedStore.shared.spotImage(key: slot.key)
                 entry.darkBackground = SharedStore.shared.darkSpotImage(key: slot.key)
@@ -244,7 +241,7 @@ struct LauncherProvider: AppIntentTimelineProvider {
         entry.darkBackground = entry.darkBackground.flatMap { Self.fitted($0, to: context.displaySize) }
         entry.photo = entry.photo.flatMap { Self.fitted($0, to: context.displaySize) }
         #if TESTFLIGHT
-        WidgetLog.write("entry ok family=\(context.family) size=\(Int(context.displaySize.width))x\(Int(context.displaySize.height)) background=\(entry.background != nil) setup=\(entry.needsSetup)")
+        WidgetLog.write("entry ok family=\(context.family) size=\(Int(context.displaySize.width))x\(Int(context.displaySize.height)) background=\(entry.background != nil)")
         #endif
         return entry
     }
@@ -290,22 +287,6 @@ enum WidgetLog {
         } else {
             try? Data(line.utf8).write(to: file)
         }
-    }
-}
-
-/// What a widget shows until the wallpaper screenshots are in.
-private struct SetupPrompt: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "photo.badge.plus")
-                .font(.system(size: 26, weight: .semibold))
-            Text("Open WidgetSimple to add your wallpaper")
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.8)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -384,16 +365,8 @@ struct LauncherWidgetView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Group {
-            if entry.needsSetup {
-                // No buttons, so a tap opens the app at its setup screen.
-                SetupPrompt()
-                    .containerBackground(for: .widget) { Color.clear }
-            } else {
-                face
-                    .containerBackground(for: .widget) { widgetBackground }
-            }
-        }
+        face
+            .containerBackground(for: .widget) { widgetBackground }
     }
 
     /// What sits in the widget container. A matched wallpaper piece wins; otherwise the

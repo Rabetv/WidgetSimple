@@ -173,3 +173,8 @@ als Wörter.";
 "Your current font, colour and layout are replaced." = "Deine aktuelle Schrift, Farbe und Anordnung werden ersetzt.";
 "Show the tutorial again" = "Anleitung erneut zeigen";
 "Your words on the widget background iOS draws. Add the widget once from the Home Screen and style it here." = "Deine Wörter auf dem Widget-Hintergrund von iOS. Füge das Widget einmal vom Home-Bildschirm hinzu und gestalte es hier.";
+
+/* Wallpaper set-up (skippable) */
+"Skip for now" = "Später";
+"Your widgets show your apps on the standard widget background until you add the screenshots in Settings › Wallpaper." = "Deine Widgets zeigen die Apps auf dem normalen Widget-Hintergrund, bis du die Screenshots unter Einstellungen › Wallpaper hinzufügst.";
+"For widgets that blend into your Home Screen, add two screenshots of your wallpaper: one in Light Mode, one in Dark Mode. Each widget then shows the piece of wallpaper behind it." = "Damit die Widgets mit deinem Home-Bildschirm verschmelzen, füge zwei Screenshots deines Hintergrundbilds hinzu: einen im hellen, einen im dunklen Modus. Jedes Widget zeigt dann das Stück Hintergrundbild, das hinter ihm liegt.";
