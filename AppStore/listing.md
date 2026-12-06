@@ -29,7 +29,7 @@ Your apps as plain words on the Home Screen. Pick up to 12 apps, tap a word to o
 No app names, no competitor names, nothing already in the name or subtitle.
 
 ```
-launcher,text,minimal,aesthetic,typography,font,clock,home screen,shortcut,list,clean,simple
+launcher,text,minimal,aesthetic,typography,font,clock,homescreen,shortcut,template,countdown,custom
 ```
 
 ## Description (4000)
@@ -53,6 +53,13 @@ WHAT YOU GET
 • Per widget in Edit Widget: position, text size, text colour, a dimmer for bright
   wallpapers, and an option to show the words without opening apps
 
+DESIGN YOUR OWN WIDGETS
+
+• Start from a template or a blank widget, then drag and resize every block
+• Blocks for the time in words, the date, a greeting, countdowns, world clocks, the
+  battery, the song playing in Music, and up to 12 apps
+• Every design is saved in the app and picked per widget in Edit Widget
+
 HOW IT LOOKS
 
 Each widget shows the piece of your wallpaper that sits behind it, so the words look like
@@ -66,10 +73,10 @@ iOS lets only the system offer the list of installed apps, so that one step happ
 the widget's Edit Widget sheet. Everything else — font, colour, size, placement, clock —
 is set in the app and applies to all your widgets at once.
 
-WIDGETSIMPLE PRO
+SUBSCRIPTION
 
-The style editor is unlocked with WidgetSimple Pro, an auto-renewable yearly
-subscription. New subscribers get the first 3 months free; after the free trial the
+WidgetSimple is unlocked with one auto-renewable yearly subscription that includes
+everything in the app. New subscribers get the first 3 months free; after the free trial the
 yearly price is charged unless you cancel at least 24 hours before it ends. Payment is
 charged to your Apple Account at confirmation of purchase.
 The subscription renews automatically unless cancelled at least 24 hours before the end
