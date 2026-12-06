@@ -162,6 +162,16 @@ struct SystemSettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             SettingsSection(code: "S-04", title: "About") {
                 actionRow("Show the tutorial again", symbol: "play.rectangle") { onboarded = false }
+                actionRow("Rate WidgetSimple", symbol: "star") { openURL(AppLinks.writeReview) }
+                ShareLink(item: AppLinks.appStore) {
+                    SettingRow(title: "Share WidgetSimple") {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 13, weight: .regular))
+                            .frame(width: 34, height: 34)
+                            .lineBorder(radius: LineArt.keyRadius)
+                    }
+                }
+                .buttonStyle(.plain)
                 #if TESTFLIGHT
                 actionRow("Widget diagnostics", symbol: "stethoscope") { showingDiagnostics = true }
                 #endif
