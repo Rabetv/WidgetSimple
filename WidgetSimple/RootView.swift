@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// The app: a one-time tutorial, the paywall until the subscription is active, the
@@ -106,6 +107,8 @@ private struct MainTabs: View {
     @ObservedObject var license: LicenseStore
     @EnvironmentObject private var board: BoardStore
     @EnvironmentObject private var model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         TabView(selection: $board.tab) {
@@ -140,6 +143,17 @@ private struct MainTabs: View {
                 .environmentObject(model)
                 .environmentObject(board)
                 .preferredColorScheme(.dark)
+        }
+        // Ask for a rating once the widget is in use (see ReviewPrompt), never over an
+        // open editor.
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard phase == .active else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                guard board.sandbox == nil, !board.stylingApps,
+                      !ProcessInfo.processInfo.arguments.contains("-screenshot") else { return }
+                if await ReviewPrompt.shouldAsk() { requestReview() }
+            }
         }
     }
 }
